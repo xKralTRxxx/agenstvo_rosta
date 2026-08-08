@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Центр стратегического консалтинга</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 20px 40px;
+        }
+
+        /* Шапка */
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 16px auto 0;
+        }
+
+        /* Блок "О нас" */
+        .about {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf2;
+        }
+
+        .about h2 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .about p {
+            color: #334155;
+            max-width: 800px;
+        }
+
+        /* Тарифы */
+        .pricing {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0 40px;
+        }
+
+        @media (max-width: 700px) {
+            .pricing {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+        }
+
+        .card .name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .card .price {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 12px 0 8px;
+        }
+
+        .card .price small {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .card .desc {
+            color: #475569;
+            margin: 12px 0 20px;
+            flex: 1;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 12px 0 24px;
+        }
+
+        .card ul li {
+            padding: 4px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2d7a4f;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0f172a;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .btn:hover {
+            background: #1e293b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0f172a;
+            border: 2px solid #0f172a;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* Юридические блоки */
+        .legal {
+            margin-top: 60px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 40px;
+        }
+
+        .legal h2 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .legal-item {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin: 24px 0;
+            border: 1px solid #e9edf2;
+        }
+
+        .legal-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .legal-item p, .legal-item li {
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .legal-item ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e2e8f0;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        /* Якоря для ссылок */
+        #policy, #refund {
+            scroll-margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="badge">Официальный партнёр</div>
+        <h1>Центр стратегического консалтинга</h1>
+        <p>Помогаем предпринимателям расти системно</p>
+        <div class="subhead">
+            Индивидуальные программы под ваш бизнес. Работаем с 2019 года, более 200 довольных клиентов.
+        </div>
+    </header>
+
+    <!-- КОРОТКО О НАС -->
+    <section class="about">
+        <h2>О нас</h2>
+        <p>
+            Мы — команда экспертов в области маркетинга, управления и финансов.
+            Разрабатываем стратегии, которые приносят реальные результаты.
+            Подходим к каждому проекту как к собственному бизнесу.
+        </p>
+    </section>
+
+    <!-- УСЛУГИ / ТАРИФЫ -->
+    <h2 style="font-size: 2rem; margin-bottom: 8px;">Услуги и цены</h2>
+    <p style="color: #475569; margin-bottom: 20px;">Выберите подходящий формат работы</p>
+
+    <div class="pricing">
+
+        <!-- ТАРИФ 1 : 10 000 ₽ -->
+        <div class="card">
+            <div class="name">Экспресс-аудит</div>
+            <div class="price">10 000 <small>₽</small></div>
+            <div class="desc">Глубокий разбор вашего бизнеса за 3 дня</div>
+            <ul>
+                <li>Анализ текущих метрик и воронки</li>
+                <li>Выявление точек роста</li>
+                <li>Дорожная карта на 30 дней</li>
+                <li>Итоговый отчёт (PDF) с рекомендациями</li>
+            </ul>
+            <a href="#" class="btn">Оплатить →</a>
+        </div>
+
+        <!-- ТАРИФ 2 : 25 000 ₽ -->
+        <div class="card">
+            <div class="name">Годовое наставничество</div>
+            <div class="price">25 000 <small>₽</small></div>
+            <div class="desc">Полное сопровождение вашего бизнеса в течение года</div>
+            <ul>
+                <li>Ежемесячные стратегические сессии (2 часа)</li>
+                <li>Доступ к закрытой базе знаний</li>
+                <li>Приоритетная поддержка в чате 24/7</li>
+                <li>Помощь в найме и автоматизации</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Оплатить →</a>
+        </div>
+
+    </div>
+
+    <!-- ЮРИДИЧЕСКАЯ ОБВЯЗКА -->
+    <div class="legal">
+
+        <h2>Юридическая информация</h2>
+        <p style="color: #475569; margin-bottom: 20px;">
+            Нажимая «Оплатить», вы соглашаетесь с условиями, изложенными ниже.
+        </p>
+
+        <!-- Политика конфиденциальности -->
+        <div class="legal-item" id="policy">
+            <h3>Политика конфиденциальности</h3>
+            <p>
+                Настоящая Политика конфиденциальности регулирует порядок сбора, хранения и использования персональных данных
+                пользователей сайта «Центр стратегического консалтинга» (далее — «Сайт»).
+            </p>
+            <ul>
+                <li><strong>Сбор данных:</strong> мы собираем только те данные, которые вы предоставляете добровольно (имя, телефон, email).</li>
+                <li><strong>Цель обработки:</strong> для связи с вами, обработки заявок и предоставления услуг.</li>
+                <li><strong>Защита:</strong> все данные хранятся на защищённых серверах и не передаются третьим лицам без вашего согласия.</li>
+                <li><strong>Права пользователя:</strong> вы можете запросить удаление своих данных в любой момент.</li>
+            </ul>
+            <p style="margin-top: 8px;">
+                Подробную информацию вы можете получить, написав нам на почту <a href="mailto:info@example.com">info@example.com</a>.
+            </p>
+        </div>
+
+        <!-- Условия возврата -->
+        <div class="legal-item" id="refund">
+            <h3>Условия возврата средств</h3>
+            <p>
+                Возврат оплаты за оказанные консультационные услуги осуществляется в соответствии с Законом «О защите прав потребителей»
+                и настоящими условиями.
+            </p>
+            <ul>
+                <li><strong>Отказ от услуги:</strong> вы можете отказаться от заказа в течение 24 часов после оплаты, если услуга ещё не начата.</li>
+                <li><strong>Возврат:</strong> производится на ту же банковскую карту или счёт, с которого была произведена оплата, в течение 10 рабочих дней.</li>
+                <li><strong>Частичный возврат:</strong> если услуга была частично оказана, возвращается пропорциональная сумма за неоказанную часть.</li>
+                <li><strong>Исключения:</strong> возврат не производится, если вы получили полный доступ к материалам или прошли консультацию.</li>
+            </ul>
+            <p style="margin-top: 8px;">
+                Для оформления возврата напишите нам на <a href="mailto:info@example.com">info@example.com</a> с указанием причины и номера платежа.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Футер -->
+    <div class="footer-note">
+        © 2026 Центр стратегического консалтинга<br />
+        Все права защищены.
+    </div>
+
+</div>
+
+</body>
+</html>
